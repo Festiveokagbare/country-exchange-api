@@ -1,0 +1,9 @@
+Flask==2.3.3
+Flask-RESTful==0.3.9
+pymysql==1.1.0
+SQLAlchemy==2.0.44
+requests==2.31.0
+python-dotenv==1.0.0
+Pillow==10.1.0
+# optional (only if you added GCS upload in image_utils)
+# google-cloud-storage==3.25.0

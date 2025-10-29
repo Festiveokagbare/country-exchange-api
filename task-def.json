@@ -1,0 +1,28 @@
+{
+  "family": "country-api-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::516175389215:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "country-api",
+      "image": "516175389215.dkr.ecr.us-east-1.amazonaws.com/country-api:latest",
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {"name": "DB_HOST", "value": "countries-db.ck3y2c28evfz.us-east-1.rds.amazonaws.com.rds.amazonaws.com"},
+        {"name": "DB_PORT", "value": "3306"},
+        {"name": "DB_USER", "value": "myuser"},
+        {"name": "DB_PASSWORD", "value": "Festive500*"},
+        {"name": "DB_NAME", "value": "countries_db"}
+      ],
+      "essential": true
+    }
+  ]
+}
